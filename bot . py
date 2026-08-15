@@ -1,0 +1,43 @@
+from telegram import Update
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    MessageHandler,
+    ContextTypes,
+    filters,
+)
+
+TOKEN = "8976123027:AAEaXSc-Fkm9eGacmIgCrLc5wUxfbo-sR7g"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "سلام! 👋\n"
+        "من دستیار کیان هستم."
+    )
+
+async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text.lower()
+
+    if "سلام" in text:
+        await update.message.reply_text(
+            "سلام! 👋 من دستیار کیان هستم. چطور می‌توانم کمک کنم؟"
+        )
+
+    elif "کیان" in text:
+        await update.message.reply_text(
+            "کیان فعلاً در دسترس نیست. اگر پیامی دارید برای من بنویسید تا بعداً به او منتقل شود."
+        )
+
+    else:
+        await update.message.reply_text(
+            "متوجه شدم 😊"
+        )
+
+app = Application.builder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, reply))
+
+print("ربات روشن شد...")
+
+app.run_polling()
